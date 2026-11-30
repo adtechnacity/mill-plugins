@@ -240,7 +240,7 @@ object githooks extends MillPluginModule with MillPluginMutation {
 
   def strykerTestModule = test
 
-  object test extends MillPluginTests {
+  object test    extends MillPluginTests        {
     // GitPrepCommit reads OLLAMA_URL and OLLAMA_MODEL ahead of its constructor arguments. Pin both so the suite is
     // deterministic whatever the developer's shell exports: an empty OLLAMA_URL falls back to the configured
     // ollamaUrl (the tests' fake server), and OLLAMA_MODEL is the name GitPrepCommitTest expects to win.
@@ -290,7 +290,7 @@ object release extends MillPluginModule with MillPluginMutation {
 
 object pulumi extends MillPluginModule with MillPluginMutation {
   def artifactName = "mill-pulumi_mill1"
-  def mvnDeps      = Seq(mvn"com.pulumi:pulumi:1.40.2")
+  def mvnDeps      = Seq(mvn"com.pulumi:pulumi:1.40.4")
 
   // First released in 0.8.0, so that is the baseline rather than the repo-wide 0.3.0.
   override def mimaPreviousVersions = Seq("0.8.0")
@@ -357,9 +357,9 @@ object codescene extends MillPluginModule with MillPluginMutation {
   def mvnDeps      = Seq(mvn"com.lihaoyi::upickle:4.4.3")
 
   // Not yet released: override mimaPreviousArtifacts to empty and skip reporting until the first release exists.
-  override def mimaPreviousArtifacts   = Task { Seq.empty }
-  override def mimaReportBinaryIssues() = Task.Command { () }
-  def strykerTestModule = test
+  override def mimaPreviousArtifacts    = Task(Seq.empty)
+  override def mimaReportBinaryIssues() = Task.Command(())
+  def strykerTestModule                 = test
 
   object test    extends MillPluginTests
   object example extends MillPluginExampleTests {
